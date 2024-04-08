@@ -1,0 +1,11 @@
+/dts-v1/;
+/plugin/;
+
+#include "tegra234-lineage.dtsi"
+
+/ {
+        overlay-name = "Jetson AGX Orin Android Overlay";
+        board_id = <3701>;
+        board_sku = <0>;
+        board_fab = <300>;
+};

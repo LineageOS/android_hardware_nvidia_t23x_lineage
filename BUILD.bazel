@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+load("@rules_devicetree//devicetree:dtb.bzl", "dtb")
+load("@rules_devicetree//devicetree:dtb_composite.bzl", "dtb_composite")
+load("@rules_devicetree//devicetree:dtbo.bzl", "dtbo")
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load("//build/kernel/kleaf:kernel.bzl", "dtbo_image")
+
+package(default_visibility = ["//vendor/nvidia:__subpackages__"])
+
+devicetree_library(
+    name = "all_t23x_dtsi",
+    hdrs = glob([
+        "*.dtsi",
+    ]),
+    includes = ["."],
+)
+
+dtb(
+    name = "tegra234-p3701-0000-p3737-0000.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:nv-platform/tegra234-p3737-0000+p3701-0000-nv.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3701-0004-p3737-0000.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:nv-platform/tegra234-p3737-0000+p3701-0004-nv.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0000-p3768-0000-a0-android.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:nv-platform/tegra234-p3768-0000+p3767-0000-nv-super.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0001-p3768-0000-a0-android.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:nv-platform/tegra234-p3768-0000+p3767-0001-nv-super.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0003-p3768-0000-a0-android.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:nv-platform/tegra234-p3768-0000+p3767-0003-nv-super.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0004-p3768-0000-a0-android.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:nv-platform/tegra234-p3768-0000+p3767-0004-nv-super.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-optee.dtb",
+    srcs = ["//vendor/nvidia/t23x-downstream:optee-dts/tegra234-optee.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+filegroup(
+    name = "dtbs",
+    srcs = [
+        "tegra234-p3701-0000-p3737-0000.dtb",
+        "tegra234-p3701-0004-p3737-0000.dtb",
+        "tegra234-p3767-0000-p3768-0000-a0-android.dtb",
+        "tegra234-p3767-0001-p3768-0000-a0-android.dtb",
+        "tegra234-p3767-0003-p3768-0000-a0-android.dtb",
+        "tegra234-p3767-0004-p3768-0000-a0-android.dtb",
+        "tegra234-optee.dtb",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3737-overlay.dtbo",
+    srcs = ["tegra234-p3737-overlay.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3767-overlay.dtbo",
+    srcs = ["tegra234-p3767-overlay.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-carveouts.dtbo",
+    srcs = ["tegra234-carveouts.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3701-android.dtbo",
+    srcs = ["tegra234-p3701-android.dtso"],
+    deps = [
+        ":all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3767-android.dtbo",
+    srcs = ["tegra234-p3767-android.dtso"],
+    deps = [
+        ":all_t23x_dtsi",
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+filegroup(
+    name = "dtbos",
+    srcs = [
+        "tegra234-p3737-overlay.dtbo",
+        "tegra234-p3767-overlay.dtbo",
+        "tegra234-carveouts.dtbo",
+        "tegra234-p3701-android.dtbo",
+        "tegra234-p3767-android.dtbo",
+    ],
+)
+
+dtbo_image(
+    name = "dtbo_image",
+    srcs = [":dtbos"],
+    out = "dtbo_t23x.img",
+    config_file = "dtboimg.cfg",
+)
+
+dtb_composite(
+    name = "tegra234-p3701-0000-p3737-0000-composite.dtb",
+    base = "tegra234-p3701-0000-p3737-0000.dtb",
+    overlays = ["tegra234-p3701-android.dtbo"],
+)
+
+dtb_composite(
+    name = "tegra234-p3701-0004-p3737-0000-composite.dtb",
+    base = "tegra234-p3701-0004-p3737-0000.dtb",
+    overlays = ["tegra234-p3701-android.dtbo"],
+)
+
+dtb_composite(
+    name = "tegra234-p3767-0000-p3768-0000-a0-android-composite.dtb",
+    base = "tegra234-p3767-0000-p3768-0000-a0-android.dtb",
+    overlays = ["tegra234-p3767-android.dtbo"],
+)
+
+dtb_composite(
+    name = "tegra234-p3767-0001-p3768-0000-a0-android-composite.dtb",
+    base = "tegra234-p3767-0001-p3768-0000-a0-android.dtb",
+    overlays = ["tegra234-p3767-android.dtbo"],
+)
+
+dtb_composite(
+    name = "tegra234-p3767-0003-p3768-0000-a0-android-composite.dtb",
+    base = "tegra234-p3767-0003-p3768-0000-a0-android.dtb",
+    overlays = ["tegra234-p3767-android.dtbo"],
+)
+
+dtb_composite(
+    name = "tegra234-p3767-0004-p3768-0000-a0-android-composite.dtb",
+    base = "tegra234-p3767-0004-p3768-0000-a0-android.dtb",
+    overlays = ["tegra234-p3767-android.dtbo"],
+)
+
+filegroup(
+    name = "dtbo_verifications",
+    srcs = [
+        "tegra234-p3701-0000-p3737-0000-composite.dtb",
+        "tegra234-p3701-0004-p3737-0000-composite.dtb",
+        "tegra234-p3767-0000-p3768-0000-a0-android-composite.dtb",
+        "tegra234-p3767-0001-p3768-0000-a0-android-composite.dtb",
+        "tegra234-p3767-0003-p3768-0000-a0-android-composite.dtb",
+        "tegra234-p3767-0004-p3768-0000-a0-android-composite.dtb",
+    ],
+)
