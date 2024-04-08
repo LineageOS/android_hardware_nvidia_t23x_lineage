@@ -9,3 +9,17 @@
         board_sku = <0>;
         board_fab = <300>;
 };
+
+&{/} {
+	firmware {
+		android {
+			compatible = "android,firmware";
+			hardware = "concord";
+			boot_devices = "bus@0/3400000.mmc,bus@0/3460000.mmc";
+			vbmeta {
+				compatible = "android,vbmeta";
+				parts = "vbmeta,vbmeta_system,boot,kernel-dtb";
+			};
+		};
+	};
+};

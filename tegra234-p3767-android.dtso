@@ -9,3 +9,17 @@
         board_sku = <0>;
         board_fab = <0>;
 };
+
+&{/} {
+	firmware {
+		android {
+			compatible = "android,firmware";
+			hardware = "arvala";
+			boot_devices = "bus@0/14160000.pcie,bus@0/3400000.mmc";
+			vbmeta {
+				compatible = "android,vbmeta";
+				parts = "vbmeta,vbmeta_system,boot,kernel-dtb";
+			};
+		};
+	};
+};
