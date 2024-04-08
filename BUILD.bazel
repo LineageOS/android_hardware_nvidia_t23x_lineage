@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+load("@rules_devicetree//devicetree:dtb.bzl", "dtb")
+load("@rules_devicetree//devicetree:dtbo.bzl", "dtbo")
+
+package(default_visibility = ["//vendor/nvidia:__subpackages__"])
+
+dtb(
+    name = "tegra234-p3701-0000-p3737-0000.dtb",
+    srcs = ["tegra234-p3701-0000-p3737-0000.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3701-0004-p3737-0000.dtb",
+    srcs = ["tegra234-p3701-0004-p3737-0000.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0000-p3768-0000-a0-android.dtb",
+    srcs = ["tegra234-p3767-0000-p3768-0000-a0-android.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0001-p3768-0000-a0-android.dtb",
+    srcs = ["tegra234-p3767-0001-p3768-0000-a0-android.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0003-p3768-0000-a0-android.dtb",
+    srcs = ["tegra234-p3767-0003-p3768-0000-a0-android.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-p3767-0004-p3768-0000-a0-android.dtb",
+    srcs = ["tegra234-p3767-0004-p3768-0000-a0-android.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtb(
+    name = "tegra234-optee.dtb",
+    srcs = ["tegra234-optee.dts"],
+    generate_symbols = True,
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+filegroup(
+    name = "dtbs",
+    srcs = [
+        "tegra234-p3701-0000-p3737-0000.dtb",
+        "tegra234-p3701-0004-p3737-0000.dtb",
+        "tegra234-p3767-0000-p3768-0000-a0-android.dtb",
+        "tegra234-p3767-0001-p3768-0000-a0-android.dtb",
+        "tegra234-p3767-0003-p3768-0000-a0-android.dtb",
+        "tegra234-p3767-0004-p3768-0000-a0-android.dtb",
+        "tegra234-optee.dtb",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3701-overlay.dtbo",
+    srcs = ["tegra234-p3701-overlay.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3737-audio-codec-rt5658-40pin.dtbo",
+    srcs = ["tegra234-p3737-audio-codec-rt5658-40pin.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3737-overlay.dtbo",
+    srcs = ["tegra234-p3737-overlay.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-p3767-overlay.dtbo",
+    srcs = ["tegra234-p3767-overlay.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
+    name = "tegra234-carveouts.dtbo",
+    srcs = ["tegra234-carveouts.dtso"],
+    deps = [
+        "//vendor/nvidia/t23x-downstream:all_t23x_dtsi",
+        "//vendor/ayn/kernel:dtc_includes_aarch64",
+    ],
+)
+
+filegroup(
+    name = "dtbos",
+    srcs = [
+        "tegra234-p3701-overlay.dtbo",
+        "tegra234-p3737-audio-codec-rt5658-40pin.dtbo",
+        "tegra234-p3737-overlay.dtbo",
+        "tegra234-p3767-overlay.dtbo",
+        "tegra234-carveouts.dtbo",
+    ],
+)

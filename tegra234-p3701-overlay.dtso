@@ -1,0 +1,6 @@
+/dts-v1/;
+
+/ {
+        overlay-name = "Jetson AGX Orin Overlay Support";
+        compatible = "nvidia,tegra234";
+};

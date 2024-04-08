@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-FileCopyrightText: Copyright (C) 2024 The LineageOS Project
+
+/dts-v1/;
+
+#include "nv-platform/tegra234-p3737-0000+p3701-0004-nv.dts"
+
+/ {
+};

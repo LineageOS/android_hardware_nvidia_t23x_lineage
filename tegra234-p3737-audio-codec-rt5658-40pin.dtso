@@ -1,0 +1,6 @@
+/dts-v1/;
+
+/ {
+        overlay-name = "Jetson AGX Orin RT5658 Overlay Support";
+        compatible = "nvidia,tegra234";
+};
