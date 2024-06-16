@@ -6,6 +6,10 @@
 };
 
 &{/} {
+	chosen {
+		bootargs = "firmware_class.path=/vendor/firmware cpufreq.default_governor=performance nvgpu.devfreq_gov=simple_ondemand nvidia-drm.modeset=1";
+	};
+
 	firmware {
 		uefi {
 			use-partition-name-suffixes;
