@@ -6,6 +6,10 @@
 };
 
 &{/} {
+	chosen {
+		bootargs = "firmware_class.path=/vendor/firmware cpufreq.default_governor=performance nvidia-drm.modeset=1 pci=nomsi console=ttyTCU0,115200n8";
+	};
+
 	firmware {
 		uefi {
 			use-partition-name-suffixes;
