@@ -13,6 +13,36 @@
 	};
 
 	bus@0 {
+		host1x@13e00000 {
+			vi0@15c00000 {
+				status = "disabled";
+			};
+
+			vi0-thi@15f00000 {
+				status = "disabled";
+			};
+
+			vi1@14c00000 {
+				status = "disabled";
+			};
+
+			vi1-thi@14f00000 {
+				status = "disabled";
+			};
+
+			isp@14800000 {
+				status = "disabled";
+			};
+
+			isp-thi@14b00000 {
+				status = "disabled";
+			};
+
+			nvcsi@15a00000 {
+				status = "disabled";
+			};
+		};
+
 		mttcan@c310000 {
 			status = "disabled";
 		};
@@ -20,6 +50,10 @@
 		mttcan@c320000 {
 			status = "disabled";
 		};
+	};
+
+	rtcpu@bc00000 {
+		status = "disabled";
 	};
 
 	nvpmodel {
