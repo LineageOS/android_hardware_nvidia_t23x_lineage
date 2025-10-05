@@ -1,4 +1,14 @@
 // SPDX-License-Identifier: GPL-2.0
 
 &{/} {
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	firmware {
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+			status = "disabled";
+		};
+	};
 };
