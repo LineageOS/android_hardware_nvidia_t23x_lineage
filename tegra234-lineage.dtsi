@@ -12,6 +12,16 @@
 		};
 	};
 
+	bus@0 {
+		mttcan@c310000 {
+			status = "disabled";
+		};
+
+		mttcan@c320000 {
+			status = "disabled";
+		};
+	};
+
 	nvpmodel {
 		status = "disabled";
 	};
