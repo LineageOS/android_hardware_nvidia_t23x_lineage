@@ -8,4 +8,8 @@
 			status = "disabled";
 		};
 	};
+
+	nvpmodel {
+		status = "disabled";
+	};
 };
