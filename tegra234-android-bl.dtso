@@ -1,0 +1,14 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+        overlay-name = "Jetson Orin Android Bootloader Overlay";
+};
+
+&{/} {
+	firmware {
+		uefi {
+			use-partition-name-suffixes;
+		};
+	};
+};

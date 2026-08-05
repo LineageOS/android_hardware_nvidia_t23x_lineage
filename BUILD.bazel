@@ -118,6 +118,14 @@ dtbo(
 )
 
 dtbo(
+    name = "tegra234-android-bl.dtbo",
+    srcs = ["tegra234-android-bl.dtso"],
+    deps = [
+        "//vendor/nvidia/kernel:dtc_includes_aarch64",
+    ],
+)
+
+dtbo(
     name = "tegra234-carveouts.dtbo",
     srcs = ["tegra234-carveouts.dtso"],
     deps = [
@@ -149,6 +157,7 @@ filegroup(
     srcs = [
         "tegra234-p3737-overlay.dtbo",
         "tegra234-p3767-overlay.dtbo",
+        "tegra234-android-bl.dtbo",
         "tegra234-carveouts.dtbo",
         "tegra234-p3701-android.dtbo",
         "tegra234-p3767-android.dtbo",
