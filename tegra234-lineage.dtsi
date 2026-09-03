@@ -14,6 +14,18 @@
 
 	bus@0 {
 		host1x@13e00000 {
+			crypto@15810000 {
+				status = "disabled";
+			};
+
+			crypto@15820000 {
+				status = "disabled";
+			};
+
+			crypto@15840000 {
+				status = "disabled";
+			};
+
 			nvdla0@15880000 {
 				status = "disabled";
 			};
